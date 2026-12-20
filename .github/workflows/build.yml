@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o Miqatuna-v10-project.zip -d project
+      - run: unzip -o Miqatuna-v13-project.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
