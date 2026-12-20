@@ -1,20 +1,27 @@
-name: Build
-on: [workflow_dispatch]
+name: Build Miqatuna
+on:
+  push:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o Miqatuna-v13-project.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Unzip project
+        run: |
+          unzip -o Miqatuna-v14-project.zip -d project
+          ls -R project | head -50
+      - name: Build APK
+        working-directory: project
+        run: |
+          gradle wrapper --gradle-version 8.9
+          ./gradlew assembleRelease --stacktrace
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          gradle-version: '8.9'
-      - run: cd project && gradle assembleRelease --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Miqatuna-v9-project.zip
-          path: project/app/build/outputs/apk/release/*.apk
+          name: Miqatuna-v14-apk
+          path: project/app/build/outputs/apk/release/app-release.apk
